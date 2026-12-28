@@ -25,7 +25,7 @@ export default async function Home() {
   }
   return (
     <Suspense>
-      <div>
+      <div className="archive-holder">
         {archiveData.data.map((entry: Entry, i: number) => 
           <ArchiveBlock key={i} entry={entry} />
         )}

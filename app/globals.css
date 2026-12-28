@@ -2,15 +2,16 @@
     --background: #ffffff;
     --text-color: #222222;
     --highlight-1: rgb(235, 31, 31);
+    --highlight-3: rgb(186, 78, 194);
+    --highlight-2: #E6DA1C;
     --radius: 10px;
+    --padding: 20px;
 }
 
 body {
-    padding: 0 0 5em 0;
     margin: 0;
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-direction: row;
     font-size: 12px;
     color: var(--text-color);
     width: 100dvw;
@@ -23,26 +24,33 @@ body {
 .header {
     top: 0;
     position: sticky;
-    background-color: var(--background);
     display: flex;
+    flex-direction: column;
     text-transform: uppercase;
     font-weight: 701;
-    flex-direction: row;
     max-width: 1200px;
-    justify-content: space-between;
-    width: 100%;
+    width: fit-content;
+    height: fit-content;
+    background-color: var(--highlight-2);
     
-    align-items: center;
     font-size: 2.2em;
-    padding: 2em;
-    img {
+    padding: var(--padding);
+    gap: 0.5em;
+    * {
+        width: fit-content;
+    }
+    .logo, .logo-q {
         width: 2em;
     }
-    & > :nth-child(1) {
-        justify-self: flex-start;
+    .logo {
+        display: block;
     }
-    & > :nth-child(2) {
-        justify-self: center;
+    .logo-q {
+        display: none;
+    }
+
+    & > :nth-child(1) {
+        align-self: center;
     }
 }
 
@@ -72,27 +80,34 @@ body {
         display: block;
         border-style: solid;
     }
+    &.selected, &:hover {
+        .logo {
+            display: none;
+        }
+        .logo-q {
+            display: block;
+        }
+    }
 }
 
 .game-holder, .archive-holder, .about-holder {
     min-width: 50dvw;
-    max-width: 1500px;
 }
 
 .game-holder {
     display: flex;
+    position: relative;
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     width: 100%;
-    height: 100dvh;
-    gap: 3em;
+    min-height: calc(100dvh - 2 * var(--padding));
+    
     .main-image {
-        height: 80%;
+        height: 100dvh;
         max-width: 100%;
         width: auto;
         object-fit: cover;
-        border-radius: var(--radius);
     }
     .svg {
         height: 5em;
@@ -104,16 +119,19 @@ body {
         height: 100%;
     }
     .game-right {
+        background-color: var(--highlight-2);
         display: flex;
-        max-width: 30%;
+        flex-grow: 1;
         flex-direction: column;
         .game-title {
             font-size: 2.5em;
             font-weight: 701;
+            padding: var(--padding) var(--padding) 0 var(--padding);
         }
         .game-description {
             font-size: 1.5em;
             margin-bottom: 1em;
+            padding: 0 var(--padding);
         }
     }
 }
@@ -131,6 +149,8 @@ button {
 }
 
 .button-holder {
+    padding: 0 var(--padding) 0 var(--padding);
+
     .vote-button {
         width: fit-content;
     }
@@ -142,35 +162,61 @@ button {
         display: flex;
         justify-content: space-between;
         font-size: 1.8em;
-        padding: 1em;
-        cursor: pointer;
+        padding: 0.5em;
         width: fit-content;
 
         &.disabled,
         &.disabled button {
             cursor: initial;
-            width: 100%;
+            width: calc(100% - 1em);
+        }
+        &.disabled .blend {
+                color: #fff;
+                mix-blend-mode: difference;
         }
     }
 
     .bar {
         position: absolute;
-        inset: 4px auto 4px 0;
+        inset: 0 auto 0 0;
         z-index: -1;
         background: var(--text-color);
     }
 
     /* White + difference: near-black on the page, near-white on the bar. */
-    .blend {
-        color: #fff;
-        mix-blend-mode: difference;
-    }
+
+   
 }
 
 .vote-footer {
     margin-top: 0.5em;
+    padding: 0 var(--padding) var(--padding) var(--padding);
     .placeholder {
         opacity: 0;
         pointer-events: none;
     }
+}
+
+.win-box {
+    font-size: 1.5em;
+    width: 100%;
+    align-self: center;
+    justify-self: center;
+    display: flex;
+    justify-content: center;
+    & > * {
+        padding: 1em;
+        width: fit-content;
+    }
+    background-color: var(--text-color);
+    color: var(--background);
+    height: fit-content;
+}
+
+.word1 {
+    color: var(--highlight-1);
+}
+
+.word2 {
+    color: var(--highlight-3);
 }

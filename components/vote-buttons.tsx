@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import WinnerText from "./winner-text";
+import { useRevealed } from "./reveal-holder";
 
 // The browser must call the Worker directly so it sees the visitor's IP.
 const API = "https://metonym-worker.tomaszkkmaher.workers.dev/api/vote";
 const ID_KEY = "daily-voter-id";
 const CHOICE_KEY = "daily-choice";
+const BAR_SECONDS = 0.8;
 
 type Status = { day: string; voted: boolean; choice?: number; percentages?: number[], totalVotes?: number };
 
@@ -24,7 +27,7 @@ function Result({ value }: { value: number }) {
   const label = useTransform(progress, (v) => `${v.toFixed(decimals)}%`);
 
   useEffect(() => {
-    const controls = animate(progress, value, { duration: 0.8, ease: "easeOut" });
+    const controls = animate(progress, value, { duration: BAR_SECONDS, ease: "easeOut" });
     return () => controls.stop();
   }, [progress, value]);
 
@@ -39,13 +42,21 @@ function Result({ value }: { value: number }) {
 }
 
 export default function VoteButtons({ words }: { words: string[] }) {
+  const revealed = useRevealed();
   const [status, setStatus] = useState<Status | null>(null);
+  const [winningWord, setWinningWord] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const disabled = !status || status.voted || pending;
 
   function save(next: Status) {
     setStatus(next);
+    const maxIndex = next.percentages?.reduce(
+      (maxIdx, curr, idx, arr) => (curr > arr[maxIdx] ? idx : maxIdx),
+      0
+    );
+    setWinningWord(words[maxIndex ?? 0] ?? null);
+
     if (next.voted) {
       localStorage.setItem(CHOICE_KEY, JSON.stringify({ day: next.day, choice: next.choice }));
     }
@@ -107,7 +118,7 @@ export default function VoteButtons({ words }: { words: string[] }) {
                 </button>
                 {(selected || !disabled) && <div className="circle" />}
               </div>
-              {percentage !== undefined && <Result value={percentage} />}
+              {revealed && percentage !== undefined && <Result value={percentage} />}
             </div>
           );
         })}
@@ -120,6 +131,19 @@ export default function VoteButtons({ words }: { words: string[] }) {
             </motion.span>
           : <div className="placeholder">placeholder</div>}
       </div>
+      {revealed && status?.choice && winningWord && (
+        <motion.div
+          initial={{ height: 0 }}
+          animate={{ height: "auto" }}
+          transition={{ delay: BAR_SECONDS, duration: 0.6, ease: "easeOut" }}
+          style={{ overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}
+        >
+          <div className="win-box" style={{ boxSizing: "border-box", flexShrink: 0 }}>
+            <WinnerText player={words[status.choice - 1]} winner={winningWord}/>
+          </div>
+        </motion.div>
+      )}
+      
     </>
   );
 }
