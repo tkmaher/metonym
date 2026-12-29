@@ -3,6 +3,7 @@
     --text-color: #222222;
     --highlight-1: rgb(235, 31, 31);
     --highlight-3: rgb(186, 78, 194);
+    --highlight-4: #1c7ee6;
     --highlight-2: #E6DA1C;
     --radius: 10px;
     --padding: 20px;
@@ -14,6 +15,7 @@ body {
     flex-direction: row;
     font-size: 12px;
     color: var(--text-color);
+    background-color: var(--background);
     width: 100dvw;
     a {
         z-index: 2;
@@ -30,7 +32,6 @@ body {
     font-weight: 701;
     max-width: 1200px;
     width: fit-content;
-    height: fit-content;
     background-color: var(--highlight-2);
     
     font-size: 2.2em;
@@ -95,44 +96,68 @@ body {
 }
 
 .game-holder {
+    padding: var(--padding);
     display: flex;
     position: relative;
     flex-direction: row;
     align-items: flex-start;
     justify-content: center;
+    gap: var(--padding);
     width: 100%;
-    min-height: calc(100dvh - 2 * var(--padding));
-    
-    .main-image {
-        height: 100dvh;
-        max-width: 100%;
-        width: auto;
-        object-fit: cover;
+    height: calc(100dvh - calc(2 * var(--padding)));
+    .bottom-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--padding);
+        img {
+            width: 6em;
+            height: auto;
+        }
     }
+
     .svg {
         height: 5em;
     }
     .game-left {
+        background-color: var(--background) !important;
         display: flex;
         justify-content: center;
-        align-items: center;
-        height: 100%;
-    }
-    .game-right {
-        background-color: var(--highlight-2);
-        display: flex;
-        flex-grow: 1;
         flex-direction: column;
+        width: fit-content;
+        min-width: 50%;
+        max-width: 80%;
+        min-height: 100%;
+        .main-image {
+            width: 100%;
+            flex-grow: 1;
+            object-fit: cover;
+            box-sizing: border-box;
+            border: 0px dashed var(--text-color);
+            &:hover {
+                cursor: pointer;
+                border: 10px dashed var(--text-color);
+            }
+        }
         .game-title {
-            font-size: 2.5em;
-            font-weight: 701;
-            padding: var(--padding) var(--padding) 0 var(--padding);
+            font-size: 4em;
         }
         .game-description {
             font-size: 1.5em;
-            margin-bottom: 1em;
-            padding: 0 var(--padding);
+
         }
+    }
+    .game-right {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        gap: var(--padding);
+    }
+    .game-right .blue-bg {
+        background-color: var(--highlight-4);
+        display: flex;
+        flex-direction: column;
     }
 }
 
@@ -146,6 +171,12 @@ button {
     outline: inherit;
     appearance: none;
     z-index: 2;
+}
+
+.vote-header {
+    align-self: flex-start;
+    font-size: 4em;
+    padding: var(--padding);
 }
 
 .button-holder {
@@ -164,6 +195,7 @@ button {
         font-size: 1.8em;
         padding: 0.5em;
         width: fit-content;
+
 
         &.disabled,
         &.disabled button {
@@ -200,17 +232,14 @@ button {
 .win-box {
     font-size: 1.5em;
     width: 100%;
-    align-self: center;
-    justify-self: center;
     display: flex;
-    justify-content: center;
+    flex-grow: 1;
+    height: 100%;
     & > * {
         padding: 1em;
-        width: fit-content;
     }
     background-color: var(--text-color);
     color: var(--background);
-    height: fit-content;
 }
 
 .word1 {

@@ -16,12 +16,28 @@ export default async function Home() {
     <RevealHolder>
       <div className="game-left">
         <Image className="main-image" loading="eager" src={todayData.data.image_url} alt="Daily Image" width={600} height={400} />
+        <div className="bottom-row">
+          <div>
+            <div className="game-title">{todayData.data.image_title}</div>
+            <a className="game-description">
+              {todayData.data.image_description}
+            </a>
+          </div>
+
+          <div 
+            className={`circle-container`}
+          >
+            <a target="_blank" rel="noreferrer" href={todayData.data.image_link} className="logo selected">
+              <img src="/detailexpand.svg"/>
+            </a>
+            <a target="_blank" rel="noreferrer" href={todayData.data.image_link} className="logo-q">
+            <img src="/detailexpand.svg"/>
+            </a>
+            <div className="circle"/>
+          </div>
+        </div>
       </div>
       <div className="game-right">
-        <div className="game-title">{todayData.data.image_title}</div>
-        <a target="_blank" rel="noreferrer" className="game-description" href={todayData.data.image_link}>
-          {todayData.data.image_description}
-        </a>
         <VoteButtons words={todayData.data.words} />
       </div>
     </RevealHolder>

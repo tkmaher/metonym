@@ -24,7 +24,6 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className={andersonGrotesk.className}>
-        <Header/>
         {children}
       </body>
     </html>

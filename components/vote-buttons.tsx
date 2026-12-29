@@ -99,42 +99,47 @@ export default function VoteButtons({ words }: { words: string[] }) {
 
   return (
     <>
-      <div className="button-holder">
-        {words.map((word, index) => {
-          const selected = status?.choice === index + 1;
-          const percentage = status?.percentages?.[index];
+      <div className="blue-bg">
+        <div className="vote-header">
+          Which word best describes this image?
+        </div>
+        <div className="button-holder">
+          {words.map((word, index) => {
+            const selected = status?.choice === index + 1;
+            const percentage = status?.percentages?.[index];
 
-          return (
-            <div className={`vote-container ${disabled ? "disabled" : ""}`} key={word}>
-              <div className={`circle-container ${selected ? "selected" : ""}`}>
-                <button
-                  type="button"
-                  className="vote-button blend"
-                  onClick={() => vote(index + 1)}
-                  disabled={disabled}
-                  aria-pressed={selected}
-                >
-                  {word}
-                </button>
-                {(selected || !disabled) && <div className="circle" />}
+            return (
+              <div className={`vote-container ${disabled ? "disabled" : ""}`} key={word}>
+                <div className={`circle-container ${selected ? "selected" : ""}`}>
+                  <button
+                    type="button"
+                    className="vote-button blend"
+                    onClick={() => vote(index + 1)}
+                    disabled={disabled}
+                    aria-pressed={selected}
+                  >
+                    {word}
+                  </button>
+                  {(selected || !disabled) && <div className="circle" />}
+                </div>
+                {revealed && percentage !== undefined && <Result value={percentage} />}
               </div>
-              {revealed && percentage !== undefined && <Result value={percentage} />}
-            </div>
-          );
-        })}
-        {error && <p role="alert">{error}</p>}
-      </div>
-      <div className="vote-footer">
-          {status?.totalVotes ?
-            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 0.8 }}>
-              {status.totalVotes} vote{status.totalVotes !== 1 && "s"}
-            </motion.span>
-          : <div className="placeholder">placeholder</div>}
+            );
+          })}
+          {error && <p role="alert">{error}</p>}
+        </div>
+        <div className="vote-footer">
+            {status?.totalVotes ?
+              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 0.8 }}>
+                {status.totalVotes} vote{status.totalVotes !== 1 && "s"}
+              </motion.span>
+            : <div className="placeholder">placeholder</div>}
+        </div>
       </div>
       {revealed && status?.choice && winningWord && (
         <motion.div
           initial={{ height: 0 }}
-          animate={{ height: "auto" }}
+          animate={{ height: "100%" }}
           transition={{ delay: BAR_SECONDS, duration: 0.6, ease: "easeOut" }}
           style={{ overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}
         >
