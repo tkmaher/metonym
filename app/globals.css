@@ -1,8 +1,8 @@
 :root {
     --background: #ffffff;
     --text-color: #222222;
-    --highlight-1: rgb(235, 31, 31);
-    --highlight-3: rgb(186, 78, 194);
+    --highlight-1: #eb1f1f;
+    --highlight-3: #D35269;
     --highlight-4: #1c7ee6;
     --highlight-2: #E6DA1C;
     --radius: 10px;
@@ -15,7 +15,7 @@ body {
     flex-direction: row;
     font-size: 12px;
     color: var(--text-color);
-    background-color: var(--background);
+    background-color: var(--highlight-2);
     width: 100dvw;
     a {
         z-index: 2;
@@ -138,7 +138,7 @@ body {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: var(--padding);
+        padding: calc(var(--padding) * 2);
         img {
             width: 6em;
             height: auto;
@@ -149,7 +149,7 @@ body {
         height: 5em;
     }
     .game-left {
-        /* background-color: var(--highlight-2) !important; */
+        background-color: var(--background) !important;
         display: flex;
         justify-content: center;
         flex-direction: column;
@@ -157,6 +157,16 @@ body {
         min-width: 50%;
         max-width: 80%;
         min-height: 100%;
+        .date {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--highlight-2);
+            line-height: 1em;
+            padding: 0.5em;
+            font-size: 2em;
+            pointer-events: none;
+        }
         .main-image {
             width: 100%;
             flex-grow: 1;
@@ -173,7 +183,7 @@ body {
             font-size: 4em;
         }
         .game-description {
-            font-size: 1.5em;
+            font-size: 1.8em;
 
         }
     }
@@ -187,6 +197,7 @@ body {
         background-color: var(--highlight-4);
         display: flex;
         flex-direction: column;
+        padding: calc(var(--padding) * 2);
     }
 }
 
@@ -205,12 +216,9 @@ button {
 .vote-header {
     align-self: flex-start;
     font-size: 4em;
-    padding: var(--padding);
 }
 
 .button-holder {
-    padding: 0 var(--padding) 0 var(--padding);
-
     .vote-button {
         width: fit-content;
         word-break: keep-all;
@@ -253,7 +261,6 @@ button {
 
 .vote-footer {
     margin-top: 0.5em;
-    padding: 0 var(--padding) var(--padding) var(--padding);
     .placeholder {
         opacity: 0;
         pointer-events: none;
@@ -269,8 +276,7 @@ button {
     & > * {
         padding: 1em;
     }
-    background-color: var(--text-color);
-    color: var(--background);
+    background-color: var(--highlight-3);
 }
 
 .word1 {

@@ -82,7 +82,7 @@ export default function RevealHolder({ children }: { children: ReactNode }) {
         controls = animate(
           el,
           { transform: [start, "translateX(0px)"] },
-          { delay: i === 0 ? 0.2 : 0, duration: 0.8, ease: "easeInOut" },
+          { delay: 0, duration: 0.8, ease: "backInOut" },
         );
         await controls;
         if (cancelled) return;

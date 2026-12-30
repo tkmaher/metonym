@@ -122,7 +122,7 @@ export default function VoteButtons({ words }: { words: string[] }) {
                   </button>
                   {(selected || !disabled) && <div className="circle" />}
                 </div>
-                {revealed && percentage !== undefined && <Result value={percentage} />}
+                {percentage !== undefined && <Result value={percentage} />}
               </div>
             );
           })}
@@ -136,11 +136,11 @@ export default function VoteButtons({ words }: { words: string[] }) {
             : <div className="placeholder">placeholder</div>}
         </div>
       </div>
-      {revealed && status?.choice && winningWord && (
+      { status?.choice && winningWord && (
         <motion.div
           initial={{ height: 0 }}
           animate={{ height: "100%" }}
-          transition={{ delay: BAR_SECONDS, duration: 0.6, ease: "easeOut" }}
+          transition={{ delay: BAR_SECONDS, duration: 0.8, ease: "easeOut" }}
           style={{ overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}
         >
           <div className="win-box" style={{ boxSizing: "border-box", flexShrink: 0 }}>
