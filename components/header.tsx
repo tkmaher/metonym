@@ -6,28 +6,29 @@ import { usePathname } from "next/navigation";
 export default function Header() {
     const pathname = usePathname();
     const slug = pathname.split('/')[1] || '';
+
+    const tabClass = (name: string) =>
+        `tab circle-container ${slug === name ? 'selected' : ''}`;
+
     return (
-        <div className="header">
-          <div 
-            className={`circle-container ${slug == 'about' && 'selected'}`}
-          >
-            <Link href="/about" className="logo">
-              <img src ="/logo.svg"/>
+        <nav className="header">
+            <Link href="/about" className={`${tabClass('about')} logo-tab`} aria-label="About">
+                <div className="logo-wrap">
+                    <img src="/logo.svg" alt="" className="logo" />
+                    <img src="/logo-question.svg" alt="" className="logo-q" />
+                    <div className="circle" />
+                </div>
             </Link>
-            <Link href="/about" className="logo-q">
-              <img src ="/logo-question.svg"/>
+
+            <Link href="/" className={`${tabClass('')} link`}>
+                <span>Play</span>
+                <div className="circle" />
             </Link>
-            <div className="circle"/>
-          </div>
-          <div className={`circle-container ${slug == '' && 'selected'}`}>
-            <Link href="/">Play</Link>
-            <div className="circle"/>
-          </div>
-          
-          <div className={`circle-container ${slug == 'archive' && 'selected'}`}>
-            <Link href="/archive">Archive</Link>
-            <div className="circle"/>
-          </div>
-        </div>
-    )
+
+            <Link href="/archive" className={`${tabClass('archive')} link`}>
+                <span>Archive</span>
+                <div className="circle" />
+            </Link>
+        </nav>
+    );
 }

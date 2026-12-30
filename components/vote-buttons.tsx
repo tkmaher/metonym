@@ -118,7 +118,7 @@ export default function VoteButtons({ words }: { words: string[] }) {
                     disabled={disabled}
                     aria-pressed={selected}
                   >
-                    {word}
+                    {`${index + 1}. ${word}`}
                   </button>
                   {(selected || !disabled) && <div className="circle" />}
                 </div>

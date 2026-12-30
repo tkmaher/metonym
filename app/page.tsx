@@ -28,9 +28,9 @@ export default async function Home() {
             className={`circle-container`}
           >
             <a target="_blank" rel="noreferrer" href={todayData.data.image_link} className="logo selected">
-              <img src="/detailexpand.svg"/>
+              <img src="/detailexpand2.svg"/>
             </a>
-            <a target="_blank" rel="noreferrer" href={todayData.data.image_link} className="logo-q">
+            <a target="_blank" rel="noreferrer" href={todayData.data.image_link} className="logo-q disabled">
             <img src="/detailexpand.svg"/>
             </a>
             <div className="circle"/>
