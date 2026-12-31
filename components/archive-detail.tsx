@@ -1,10 +1,9 @@
 import { Entry } from "@/lib/types";
-import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Result from "./vote-result";
 
 export default function ArchiveDetail({ entry, closeSelf }: { entry: Entry, closeSelf: () => void }) {
-
+    const [isLoaded, setIsLoaded] = useState(false);
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
           if (event.key === 'Escape') {
@@ -19,6 +18,24 @@ export default function ArchiveDetail({ entry, closeSelf }: { entry: Entry, clos
 
     const totalVotes = entry.votes.reduce((sum, voteCount) => sum + Number(voteCount), 0);
 
+    useEffect(() => {
+        setIsLoaded(false);
+        const img = new Image();
+        img.src = entry.image_url;
+        img.onload = () => {
+          setIsLoaded(true);
+        };
+        img.onerror = () => {
+          setIsLoaded(true); 
+        };
+        return () => {
+          img.onload = null;
+          img.onerror = null;
+        };
+      }, [entry]);
+
+    if (!isLoaded) return null;
+    
     return (
         <div className="archive-detail">
             <div className="archive-bg" onClick={closeSelf}/>
@@ -35,7 +52,10 @@ export default function ArchiveDetail({ entry, closeSelf }: { entry: Entry, clos
                     </div>
                     <div className="circle"/>
                 </div>
-                <img src={entry.image_url} alt="Archive Image" loading="eager" className="archive-image" />
+                <div className="archive-image-parent">
+                    <img src={entry.image_url} alt="Archive Image" loading="eager" className="archive-image" />
+                    <div className="archive-image-bg" style={{ backgroundImage: `url(${entry.image_url})` }} />
+                </div>
                 <div className="bottom-row">
                     <div>
                         <div className="archive-title">{entry.image_title}</div>
