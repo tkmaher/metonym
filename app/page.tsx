@@ -5,8 +5,6 @@ import RevealHolder from "@/components/reveal-holder";
 import DateDisplay from "@/components/datedisplay";
 import { Suspense } from "react";
 
-
-
 export default async function Home() {
   const todayData = await fetchToday();
   
@@ -22,7 +20,17 @@ export default async function Home() {
         <Suspense fallback={<span>—</span>}>
           <DateDisplay/>
         </Suspense> 
-        <Image className="main-image" loading="eager" src={todayData.data.image_url} alt="Daily Image" width={600} height={400} />
+        <div className="image-wrapper">
+          <div id="choice-header" />
+          <Image
+            className="main-image"
+            loading="eager"
+            src={todayData.data.image_url}
+            alt="Daily Image"
+            width={600}
+            height={400}
+          />
+        </div>
         <div className="bottom-row">
           <div>
             <div className="game-title">{todayData.data.image_title}</div>

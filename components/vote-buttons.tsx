@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import WinnerText from "./winner-text";
-import { useRevealed } from "./reveal-holder";
 import Result from "./vote-result";
 
 // The browser must call the Worker directly so it sees the visitor's IP.
@@ -21,7 +20,6 @@ function getVoterId() {
 }
 
 export default function VoteButtons({ words }: { words: string[] }) {
-  const revealed = useRevealed();
   const [status, setStatus] = useState<Status | null>(null);
   const [winningWord, setWinningWord] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -34,6 +32,12 @@ export default function VoteButtons({ words }: { words: string[] }) {
       (maxIdx, curr, idx, arr) => (curr > arr[maxIdx] ? idx : maxIdx),
       0
     );
+    const target = document.getElementById("choice-header");
+    if (target && next.choice) {
+      target.innerText = `"${words[next.choice - 1]}"`;
+      target.style.scale = "1.2";
+      target.style.rotate = "9deg";
+    }
     setWinningWord(words[maxIndex ?? 0] ?? null);
 
     if (next.voted) {
