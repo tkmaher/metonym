@@ -3,6 +3,7 @@ import { fetchArchive } from "@/lib/actions";
 import { Suspense } from "react";
 import ArchiveBlock from "@/components/archive-block";
 import { Entry } from "@/lib/types";
+import RevealHolder from "@/components/reveal-holder";
 
 export default async function Home() {
   const archiveData = await fetchArchive();
@@ -25,11 +26,11 @@ export default async function Home() {
   }
   return (
     <Suspense>
-      <div className="archive-holder">
-        {archiveData.data.map((entry: Entry, i: number) => 
-          <ArchiveBlock key={i} entry={entry} />
-        )}
-      </div>
+        <RevealHolder className="archive-holder">
+          {archiveData.data.map((entry: Entry, i: number) => 
+            <ArchiveBlock key={i} entry={entry} />
+          )}
+        </RevealHolder>
     </Suspense>
   );
 }

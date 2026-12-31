@@ -1,7 +1,6 @@
 export default function Loading() {
-    {/* TODO: implement a slicker look */}
     return (
-      <div>
+      <div className="loading-container">
         <p>Loading ...</p>
       </div>
     );

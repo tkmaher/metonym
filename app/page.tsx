@@ -16,11 +16,10 @@ export default async function Home() {
   }
 
   return (
-    <RevealHolder>
+    <RevealHolder className="game-holder">
       
       <div className="game-left">
         <Suspense fallback={<span>—</span>}>
-
           <DateDisplay/>
         </Suspense> 
         <Image className="main-image" loading="eager" src={todayData.data.image_url} alt="Daily Image" width={600} height={400} />

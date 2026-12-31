@@ -15,7 +15,7 @@ const RevealedContext = createContext(false);
 // True once every child has finished sliding in
 export const useRevealed = () => useContext(RevealedContext);
 
-export default function RevealHolder({ children }: { children: ReactNode }) {
+export default function RevealHolder({ children, className }: { children: ReactNode, className: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
 
@@ -82,7 +82,7 @@ export default function RevealHolder({ children }: { children: ReactNode }) {
         controls = animate(
           el,
           { transform: [start, "translateX(0px)"] },
-          { delay: 0, duration: 0.8, ease: "backInOut" },
+          { delay: 0, duration: (1.6 / items.length), ease: "easeInOut" },
         );
         await controls;
         if (cancelled) return;
@@ -104,7 +104,7 @@ export default function RevealHolder({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} className="game-holder" style={{ visibility: "hidden" }}>
+    <div ref={ref} className={className} style={{ visibility: "hidden" }}>
       <RevealedContext.Provider value={revealed}>
         {children}
       </RevealedContext.Provider>
