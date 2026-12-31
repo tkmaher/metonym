@@ -1,20 +1,32 @@
+"use client";
 import { Entry } from "@/lib/types";
 import Image from "next/image";
+import { useState } from "react";
+import ArchiveDetail from "./archive-detail";
 
 export default function ArchiveBlock({entry}: {entry: Entry}) {
+    const [showDetails, setShowDetails] = useState(false);
     return (
-        <div className="archive-item">
-            <Image src={entry.image_url} alt="Daily Image" width={600} height={400} />
-            <div className="date">
-                {entry.date}
-            </div>
-            {/* <div>{entry.image_title}</div>
-            <a target="_window" href={entry.image_link}>{entry.image_description}</a>
-            {entry.words.map((word: string, index: number) => (
-                <div key={index}>
-                    <p>{word} - Votes: {entry.votes[index]}</p>
+        <>
+            <div 
+                className="archive-item" 
+                onClick={() => setShowDetails(e => !e)}
+            >
+                <Image 
+                    src={entry.image_url} 
+                    alt="Daily Image" 
+                    width={600} 
+                    height={400} 
+                    loading="eager" 
+                />
+                <div className="date">
+                    {entry.date}
                 </div>
-            ))} */}
-        </div>
+
+            </div>
+            {showDetails && 
+                <ArchiveDetail entry={entry} closeSelf={() => setShowDetails(false)}/>
+            }
+        </>
     )
 }

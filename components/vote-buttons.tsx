@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import WinnerText from "./winner-text";
 import { useRevealed } from "./reveal-holder";
+import Result from "./vote-result";
 
 // The browser must call the Worker directly so it sees the visitor's IP.
 const API = "https://metonym-worker.tomaszkkmaher.workers.dev/api/vote";
 const ID_KEY = "daily-voter-id";
 const CHOICE_KEY = "daily-choice";
-const BAR_SECONDS = 0.8;
+export const BAR_SECONDS = 0.8;
 
 type Status = { day: string; voted: boolean; choice?: number; percentages?: number[], totalVotes?: number };
 
@@ -17,28 +18,6 @@ function getVoterId() {
   let id = localStorage.getItem(ID_KEY);
   if (!id) localStorage.setItem(ID_KEY, (id = crypto.randomUUID()));
   return id;
-}
-
-// One motion value drives both the bar and the number, so they stay in sync.
-function Result({ value }: { value: number }) {
-  const progress = useMotionValue(0);
-  const decimals = String(value).split(".")[1]?.length ?? 0;
-  const width = useTransform(progress, (v) => `${v}%`);
-  const label = useTransform(progress, (v) => `${v.toFixed(decimals)}%`);
-
-  useEffect(() => {
-    const controls = animate(progress, value, { duration: BAR_SECONDS, ease: "easeOut" });
-    return () => controls.stop();
-  }, [progress, value]);
-
-  return (
-    <>
-      <motion.div className="bar" style={{ width }} aria-hidden />
-      <motion.span className="blend" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-        {label}
-      </motion.span>
-    </>
-  );
 }
 
 export default function VoteButtons({ words }: { words: string[] }) {
