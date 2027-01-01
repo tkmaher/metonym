@@ -69,24 +69,20 @@ export default function RevealHolder({ children, className }: { children: ReactN
       });
       holder.style.visibility = "visible";
 
-      for (const [i, el] of items.entries()) {
-        // The first child comes from the holder's left edge, the rest from
-        // the right edge of the previous child
-        const prev = items[i - 1];
-        const wall = prev ? prev.offsetLeft + prev.offsetWidth : 0;
-        const start = `translateX(${wall - (el.offsetLeft + el.offsetWidth)}px)`;
-
+      for (const el of items) {
+        const start = "translateX(-100%)";
+      
         el.style.transform = start;
         el.style.visibility = "";
-
+      
         controls = animate(
           el,
-          { transform: [start, "translateX(0px)"] },
-          { delay: 0, duration: (1.6 / items.length), ease: "easeInOut" },
+          { transform: [start, "translateX(0%)"] },
+          { duration: 1.6 / items.length, ease: "easeInOut" },
         );
         await controls;
         if (cancelled) return;
-
+      
         el.style.transform = "";
       }
 

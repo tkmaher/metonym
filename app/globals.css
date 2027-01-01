@@ -350,9 +350,23 @@ button {
 
 }
 
+.archive-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--padding);
+    gap: 1em;
+    button {
+
+        text-transform: uppercase;
+    }
+    button[disabled] {
+        display: none;
+    }
+}
+
 .archive-item {
     aspect-ratio: 1 / 1;
-    
+    color: inherit; text-decoration: none;
     display: grid;
     place-items: center;
     .date {
@@ -380,6 +394,7 @@ button {
 }
 
 .archive-detail {
+    top: 0;
     position: fixed;
     height: 100%;
     min-height: 100dvh;
@@ -387,6 +402,7 @@ button {
     display: flex;
     overflow-y: auto;
     left: 0;
+    z-index: 1000;
     background-color: #00000050;
     .archive-bg {
         position: absolute;
@@ -402,6 +418,9 @@ button {
         display: flex;
         flex-direction: row;
         .archive-date-sidebar {
+            position: sticky;
+            top: 0;
+            max-height: calc(100dvh - 2 * var(--padding));
             writing-mode: vertical-lr;
             rotate: 180deg;
             padding: var(--padding);
@@ -414,6 +433,12 @@ button {
         & > :nth-child(2) {
             display: flex;
             flex-direction: column;
+            @media (max-width: 768px) {
+                min-height: 100dvh;
+            }
+            .bottom-row {
+                flex-grow: 1;
+            }
         }
         .closer {
             rotate: 180deg;
@@ -460,5 +485,32 @@ button {
     }
     .archive-description {
         font-size: 2em;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+
+        gap: var(--padding);
+    }
+    .header .tab {
+        margin: 0;
+    }
+    .archive-date-sidebar {
+        padding: 0 !important; 
+        min-height: 100dvh !important;
+    }
+    .archive-date-sidebar img {
+        width: 1em !important;
+        padding: var(--padding) !important;
+    }
+    .bottom-row {
+        padding: var(--padding) !important;
+        .archive-title, .game-title {
+            font-size: 3em !important;
+        }
+        .archive-description, .game-description {
+            font-size: 1.5em !important;
+        }
     }
 }

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import ArchiveBlock from "@/components/archive-block";
 import { Entry } from "@/lib/types";
 import RevealHolder from "@/components/reveal-holder";
+import ArchiveViewer from "@/components/archive-viewer";
 
 export default async function Home() {
   const archiveData = await fetchArchive();
@@ -25,12 +26,14 @@ export default async function Home() {
     );
   }
   return (
+
     <Suspense>
-        <RevealHolder className="archive-holder">
-          {archiveData.data.map((entry: Entry, i: number) => 
-            <ArchiveBlock key={i} entry={entry} />
-          )}
-        </RevealHolder>
+      <RevealHolder className="archive-holder">
+        {archiveData.data.map((entry: Entry) =>
+          <ArchiveBlock key={entry.date} entry={entry} />
+        )}
+      </RevealHolder>
+      <ArchiveViewer entries={archiveData.data} />
     </Suspense>
   );
 }
